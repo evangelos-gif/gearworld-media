@@ -36,3 +36,5 @@ Record the Hub gift finder with options, then build with `hubreel.py` (`rec_spee
 `GF_WHO="Home & garden" GF_BUDGET="Up to £25" GF_IDEA="Lamp" GF_COUNTRY=GB GF_PICK="<part of the product link>" GF_OUT=recC node giftfinder_rec.js`
 `GF_COUNTRY=GB` adds `&country=GB` to `/api/search` so the results are the UK view. Example spec: `examples/giftsos.json`.
 Every Gift SOS ends with "Arrives by Christmas? Last order dates by country" and gearworldhub.com/christmas-delivery/ (no delivery promise).
+
+Gear World brand track (made on fal / ElevenLabs Music, 26 Nov 2026, chant "Gear World"): `media/audio/gearworld-brand-track-20261126.mp3` (30 s, drop at ~6.5 s: start at 6.0). Gift SOS uses it instead of Mixkit (Evangelos, 7 Dec 2026).
