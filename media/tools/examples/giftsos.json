@@ -1,0 +1,56 @@
+{
+ "out": "./out/20261207-gsos1-cgw-draper-sds-hammer-drill-v1.mp4",
+ "brand": "/home/claude/gearworld-media/assets/brand-bg.jpg",
+ "meta": "./recA/meta.json",
+ "hook": "Dad has everything. Under £100?",
+ "sub": "Gift SOS · we search 13 Gear Worlds",
+ "hook_y": 470,
+ "burst": "Under £100",
+ "burst_at": 0.6,
+ "burst_y": 1450,
+ "intro": 1.6,
+ "footer1": "Gift SOS · Gear World Hub · link in bio",
+ "foot2": "#ad · real screen recording of gearworldhub.com, 7 Dec 2026 · prices change",
+ "rec_speed": 1.33,
+ "captions": [
+  {
+   "t": 0.0,
+   "text": "1. Who's it for?"
+  },
+  {
+   "t": 1.551,
+   "text": "2. Up to how much?"
+  },
+  {
+   "t": 2.3329999999999997,
+   "text": "3. Pick an idea"
+  },
+  {
+   "t": 4.703,
+   "text": "8 ideas in seconds"
+  },
+  {
+   "t": 5.151,
+   "text": "Our pick"
+  }
+ ],
+ "pick": {
+  "label": "OUR PICK",
+  "photo": "./photos/A.jpg",
+  "name": "Draper Storm Force 900W SDS+ hammer drill",
+  "price_line": "£69.98 on our site",
+  "small1": "Price checked 1 Dec 2026, may change · Sold by Machine Mart UK",
+  "small2": "#ad · We may earn a commission.",
+  "seconds": 2.4
+ },
+ "end_title": "Arrives by Christmas?",
+ "end_sub": "Last order dates by country",
+ "end_line": "gearworldhub.com/christmas-delivery/",
+ "end_small1": "#ad · We may earn a commission.",
+ "end_small2": "Real screen recording of gearworldhub.com, 7 Dec 2026",
+ "end_seconds": 2.3,
+ "music": {
+  "mp3": "music/mk1012.mp3",
+  "start": 20
+ }
+}

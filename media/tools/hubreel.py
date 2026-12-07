@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Hub screen-recording reel: 2.2s hook intro (blurred first frame, hook + burst) -> real screen recording of gearworldhub.com
 inside a phone frame with step captions and tap ripples -> 2s end card. Colours: navy / gold / orange / blue only.
+Optional: "rec_speed" (>1 plays the recording faster; caption times stay in recording time) and "pick" (a product card
+between the recording and the end card: label, photo, name, price_line, small1, small2, seconds).
 Usage: python3 hubreel.py spec.json"""
 import json, os, subprocess, sys, tempfile, math
-from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
+from PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps
 import importlib.util
 import os as _os
 _HERE = _os.path.dirname(_os.path.abspath(__file__))
@@ -51,15 +53,16 @@ def main():
         r.footer(img, s["footer1"], foot2)
         enc.stdin.write(img.convert("RGB").tobytes()); k += 1
     # ---- recording
-    n_rec = int(round(rec_dur * FPS)); caps = s["captions"]
+    spd = float(s.get("rec_speed", 1.0))
+    n_rec = int(round(rec_dur / spd * FPS)); caps = s["captions"]
     for j in range(n_rec):
-        t = j / FPS; img = bgbase.copy(); r.chrome(img, brand)
+        t = j / FPS * spd; img = bgbase.copy(); r.chrome(img, brand)
         a_in = min(1.0, t / 0.25); yy = int(py + 60 * (1 - m.ease_out(a_in)))
         img.alpha_composite(shadow, (px - 40, yy - 30))
         img.paste(frame_at(t), (px, yy), mask)
         d = ImageDraw.Draw(img, "RGBA")
         for tp in taps:                      # tap ripple
-            dt = t - tp["t"]
+            dt = (t - tp["t"]) / spd
             if 0 <= dt < 0.6:
                 cx = px + tp["x"] * sc; cy = yy + tp["y"] * sc; rr = 18 + 70 * m.ease_out(dt / 0.6); al = int(230 * (1 - dt / 0.6))
                 d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=ORANGE + (al,), width=8)
@@ -73,6 +76,28 @@ def main():
             d.text(((W - tw) / 2, 340), cap, font=f, fill=NAVY)
         r.footer(img, s["footer1"], foot2)
         enc.stdin.write(img.convert("RGB").tobytes()); k += 1
+    # ---- optional product card (Gift SOS): the pick, its price on our site, date checked
+    pk = s.get("pick")
+    if pk:
+        n_pk = int(round(float(pk.get("seconds", 2.4)) * FPS))
+        photo = Image.open(pk["photo"]).convert("RGB")
+        for j in range(n_pk):
+            t = j / FPS; a = int(255 * m.ease_out(t / 0.25)); grow = 0.92 + 0.08 * m.ease_out(t / 0.6)
+            bg = Image.new("RGBA", (W, H), NAVY + (255,)); bg.alpha_composite(brand, (0, 0)); d = ImageDraw.Draw(bg, "RGBA")
+            f = m.font(38); lab = pk.get("label", "OUR PICK"); tw = d.textlength(lab, font=f)
+            d.rounded_rectangle([(W - tw) / 2 - 28, 330, (W + tw) / 2 + 28, 396], radius=33, fill=ORANGE + (a,))
+            d.text(((W - tw) / 2, 341), lab, font=f, fill=NAVY + (a,))
+            qw, qh = int((W - 220) * grow), int(680 * grow)
+            panel = Image.new("RGB", (qw, qh), (255, 255, 255))
+            p2 = ImageOps.contain(photo, (qw - 60, qh - 60)); panel.paste(p2, ((qw - p2.width) // 2, (qh - p2.height) // 2))
+            mk = Image.new("L", panel.size, 0); ImageDraw.Draw(mk).rounded_rectangle([0, 0, qw, qh], radius=34, fill=a)
+            bg.paste(panel, ((W - qw) // 2, 430 + (680 - qh) // 2), mk)
+            y = m.text_block(d, pk["name"], 1150, 50, INK, alpha=a)
+            pulse = 1 + 0.05 * math.sin(2 * math.pi * t / 0.8)
+            y = m.pill(d, W / 2, y + 20, pk["price_line"], int(56 * pulse), GOLD, NAVY, alpha=a) + 26
+            m.text_block(d, pk["small1"], y, 32, MUTED, bold=False, alpha=a)
+            r.footer(bg, s["footer1"], pk.get("small2", foot2))
+            enc.stdin.write(bg.convert("RGB").tobytes()); k += 1
     # ---- end card
     last = frame_at(rec_dur)
     endsrc = [ImageEnhance.Brightness(Image.new("RGB", (W, H), NAVY)).enhance(1.0)]

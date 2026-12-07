@@ -30,3 +30,9 @@ Mixkit tracks (free for commercial use), not stored here. Download with
 ## Files
 Publish finished videos to `media/` as `YYYYMMDD-p1-<site>-<product>-v1.mp4`, `-s1-` for Stories, `-pin23` for Pinterest.
 Public URL: `https://raw.githubusercontent.com/evangelos-gif/gearworld-media/main/media/<file>`. Never delete files.
+
+## Gift SOS (from 9 Dec 2026)
+Record the Hub gift finder with options, then build with `hubreel.py` (`rec_speed` + `pick`), ≤ 12 s, no fal, no AI voice:
+`GF_WHO="Home & garden" GF_BUDGET="Up to £25" GF_IDEA="Lamp" GF_COUNTRY=GB GF_PICK="<part of the product link>" GF_OUT=recC node giftfinder_rec.js`
+`GF_COUNTRY=GB` adds `&country=GB` to `/api/search` so the results are the UK view. Example spec: `examples/giftsos.json`.
+Every Gift SOS ends with "Arrives by Christmas? Last order dates by country" and gearworldhub.com/christmas-delivery/ (no delivery promise).
