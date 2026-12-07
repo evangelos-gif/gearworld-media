@@ -88,7 +88,8 @@ def main():
         for tp in taps:                      # tap ripple
             dt = (t - tp["t"]) / spd
             if 0 <= dt < 0.6:
-                cx = px + tp["x"] * sc; cy = yy + tp["y"] * sc; rr = 18 + 70 * m.ease_out(dt / 0.6); al = int(230 * (1 - dt / 0.6))
+                sy = sum(sc_["dy"] for sc_ in s.get("scrolls", []) if tp["t"] < sc_["t"] <= t)  # ripple follows a page scroll
+                cx = px + tp["x"] * sc; cy = yy + (tp["y"] - sy) * sc; rr = 18 + 70 * m.ease_out(dt / 0.6); al = int(230 * (1 - dt / 0.6))
                 d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=ORANGE + (al,), width=8)
                 d.ellipse([cx - 16, cy - 16, cx + 16, cy + 16], fill=ORANGE + (int(al * 0.8),))
         cap = None
