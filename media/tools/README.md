@@ -38,3 +38,5 @@ Record the Hub gift finder with options, then build with `hubreel.py` (`rec_spee
 Every Gift SOS ends with "Arrives by Christmas? Last order dates by country" and gearworldhub.com/christmas-delivery/ (no delivery promise).
 
 Gear World brand track (made on fal / ElevenLabs Music, 26 Nov 2026, chant "Gear World"): `media/audio/gearworld-brand-track-20261126.mp3` (30 s, drop at ~6.5 s: start at 6.0). Gift SOS uses it instead of Mixkit (Evangelos, 7 Dec 2026).
+
+Gift SOS with Dave & Sophie (from 7 Dec 2026): `hubreel.py` with `intro_clip` (Dave's problem, one fal image + Kling 5 s ≈ $0.36), yellow question box, no banner or price in the first 3 s; `rec_bg` = Sophie on the sofa with her phone (`media/characters/sophie-phone-sofa-20261207.jpg`, reused, no new cost) behind the real gift finder recording; `scale` 0.48, `phone_y` 840. Example: `examples/giftsos_dave_sophie.json`. Music: brand track from 3.5 s so the drop lands when Sophie appears.

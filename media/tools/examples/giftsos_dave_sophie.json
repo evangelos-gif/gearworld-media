@@ -1,0 +1,62 @@
+{
+ "out": "./out/20261207-gsos3ds-hgw-eglo-prestwick-table-lamp-v3.mp4",
+ "brand": "/home/claude/gearworld-media/assets/brand-bg.jpg",
+ "meta": "./recC/meta.json",
+ "hook": "Friends just moved in. Gift under £25?",
+ "sub": "Gift SOS · we search 13 Gear Worlds",
+ "hook_y": 300,
+ "burst": "Under £25",
+ "burst_at": 0.6,
+ "burst_y": 1450,
+ "intro": 3.0,
+ "footer1": "Gift SOS · Gear World Hub · link in bio",
+ "foot2": "#ad · AI-generated scenes · real screen recording of gearworldhub.com, 7 Dec 2026",
+ "rec_speed": 1.728,
+ "captions": [
+  {
+   "t": 0.0,
+   "text": "Sophie: “Easy. Gift finder.”"
+  },
+  {
+   "t": 1.519,
+   "text": "Up to £25"
+  },
+  {
+   "t": 2.303,
+   "text": "Idea: lamp"
+  },
+  {
+   "t": 4.088,
+   "text": "8 ideas in seconds"
+  },
+  {
+   "t": 6.611,
+   "text": "Our pick"
+  }
+ ],
+ "pick": {
+  "label": "OUR PICK",
+  "photo": "./photos/C.jpg",
+  "name": "EGLO Prestwick 2 table lamp, wooden cube",
+  "price_line": "£17.65 on our site",
+  "small1": "Price checked 3 Dec 2026, may change · Sold by Lights.co.uk",
+  "small2": "#ad · We may earn a commission.",
+  "seconds": 2.0
+ },
+ "end_title": "Arrives by Christmas?",
+ "end_sub": "Last order dates by country",
+ "end_line": "gearworldhub.com/christmas-delivery/",
+ "end_small1": "#ad · We may earn a commission.",
+ "end_small2": "AI-generated scenes · real screen recording of gearworldhub.com",
+ "end_seconds": 1.8,
+ "music": {
+  "mp3": "./brand/brand.mp3",
+  "start": 3.5
+ },
+ "intro_clip": "./ds/dave_newhome.mp4",
+ "intro_start": 0.0,
+ "rec_bg": "./ds/sophie_phone.jpg",
+ "rec_bg_dim": 0.75,
+ "scale": 0.48,
+ "phone_y": 840
+}

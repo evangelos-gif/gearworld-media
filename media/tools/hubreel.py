@@ -3,6 +3,9 @@
 inside a phone frame with step captions and tap ripples -> 2s end card. Colours: navy / gold / orange / blue only.
 Optional: "rec_speed" (>1 plays the recording faster; caption times stay in recording time) and "pick" (a product card
 between the recording and the end card: label, photo, name, price_line, small1, small2, seconds).
+Optional character intro (Dave & Sophie Gift SOS): "intro_clip" (video) replaces the blurred first frame and shows only
+a yellow question box ("hook") with small #ad / AI-generated tags, no banner, no price; "rec_bg" (image) sits behind the
+phone during the recording.
 Usage: python3 hubreel.py spec.json"""
 import json, os, subprocess, sys, tempfile, math
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps
@@ -23,6 +26,9 @@ def main():
     shadow = Image.new("RGBA", (pw + 80, ph + 80), (0, 0, 0, 0)); ImageDraw.Draw(shadow).rounded_rectangle([40, 40, pw + 40, ph + 40], radius=50, fill=(0, 0, 0, 150))
     shadow = shadow.filter(ImageFilter.GaussianBlur(22))
     bgbase = Image.new("RGBA", (W, H), NAVY + (255,))
+    if s.get("rec_bg"):
+        rb = ImageOps.fit(Image.open(s["rec_bg"]).convert("RGB"), (W, H))
+        bgbase = ImageEnhance.Brightness(rb).enhance(float(s.get("rec_bg_dim", 0.8))).convert("RGBA")
     cache = {}
     def frame_at(t):
         i = 0
@@ -41,6 +47,24 @@ def main():
     blur = ImageEnhance.Brightness(first.filter(ImageFilter.GaussianBlur(28))).enhance(0.45).convert("RGBA")
     lay, centre = r.hook_layer(s["hook"], s.get("sub"), int(s.get("hook_y", 470)))
     n_in = int(round(float(s.get("intro", 2.2)) * FPS))
+    if s.get("intro_clip"):
+        cf = r.frames(s["intro_clip"], float(s.get("intro_start", 0)), n_in / FPS)
+        qf = m.font(78); dq = ImageDraw.Draw(Image.new("RGBA", (W, H)))
+        qlines = m.wrap(dq, s["hook"], qf, W - 200); qh = len(qlines) * int(78 * 1.15) + 56
+        tagf = m.font(28)
+        for j in range(n_in):
+            t = j / FPS; img = cf[j].convert("RGBA"); d = ImageDraw.Draw(img, "RGBA")
+            a = int(255 * min(1, t / 0.15)); y0 = int(s.get("hook_y", 300))
+            d.rounded_rectangle([60, y0 - 28, W - 60, y0 - 28 + qh], radius=30, fill=(255, 214, 10, int(a * 0.96)))
+            yq = y0
+            for ln in qlines:
+                d.text(((W - d.textlength(ln, font=qf)) / 2, yq), ln, font=qf, fill=NAVY + (a,)); yq += int(78 * 1.15)
+            for k2, tg in enumerate(["#ad", "AI-generated"]):
+                tw = d.textlength(tg, font=tagf); yy2 = 60 + k2 * 52
+                d.rounded_rectangle([W - 60 - tw - 28, yy2, W - 60, yy2 + 44], radius=22, fill=(255, 255, 255, 220))
+                d.text((W - 60 - tw - 14, yy2 + 6), tg, font=tagf, fill=NAVY)
+            enc.stdin.write(img.convert("RGB").tobytes()); k += 1
+        n_in = 0
     for j in range(n_in):
         t = j / FPS; z = 1 + 0.05 * t; bw, bh = int(W * z), int(H * z)
         img = blur.resize((bw, bh)).crop(((bw - W) // 2, (bh - H) // 2, (bw - W) // 2 + W, (bh - H) // 2 + H))
