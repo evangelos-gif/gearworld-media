@@ -24,7 +24,7 @@ def frames(src, out):
 
 
 def series_tag(base, ep, who):
-    d = ImageDraw.Draw(base, 'RGBA'); f = T.font(30, 'ExtraBold'); t = f'Dave tries, Sophie saves · {ep}/4'
+    d = ImageDraw.Draw(base, 'RGBA'); f = T.font(30, 'ExtraBold'); t = f'Dave tries, Sophie saves · Ep {ep}'
     tw = d.textlength(t, font=f)
     d.rounded_rectangle([60, 128, 60 + tw + 40, 128 + 52], radius=26, fill=ORANGE + (235,))
     d.text((60 + 20, 128 + 26), t, font=f, fill=NAVY, anchor='lm')
@@ -35,8 +35,8 @@ def series_tag(base, ep, who):
 
 
 def main():
-    R = {r['k']: r for r in json.load(open('recipes.json'))}; I = json.load(open('vo/info.json'))
-    K = sys.argv[1]; OUT = sys.argv[2]; r = R[K]; ep = int(K[1:])
+    R = {r['k']: r for fn in ('recipes.json', 'recipes2.json') for r in json.load(open(fn))}; I = json.load(open('vo/info.json'))
+    K = sys.argv[1]; OUT = sys.argv[2]; r = R[K]; ep = int(os.environ.get('EP', K[1:]))
     texts = [r['fail'], r['D2'], r['S2'], r['pshort'], r['retailer'], r['site']] + r['steps']
     bad = [w for w in T.BANNED for t in texts if w in t.lower()]
     if bad: raise SystemExit(f'banned words on screen: {bad}')
