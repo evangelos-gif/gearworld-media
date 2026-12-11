@@ -57,8 +57,11 @@ def card(base, s, photo, p=1.0):
     d.rounded_rectangle([x0 + 6, y0 + 10, x1 + 6, y1 + 10], radius=34, fill=(0, 0, 0, int(80 * a / 255)))
     d.rounded_rectangle([x0, y0, x1, y1], radius=34, fill=WHITE + (a,))
     if a < 200: return
-    ph = photo.resize((330, 330), Image.LANCZOS); base.paste(ph, (x0 + 34, y0 + 34))
-    tx = x0 + 400; mw = x1 - tx - 34
+    if photo is not None:
+        ph = photo.resize((330, 330), Image.LANCZOS); base.paste(ph, (x0 + 34, y0 + 34)); tx = x0 + 400
+    else:
+        tx = x0 + 44
+    mw = x1 - tx - 34
     yy = y0 + 40
     for ln in wrap(d, s['pshort'], font(40, 'ExtraBold'), mw)[:3]:
         d.text((tx, yy), ln, font=font(40, 'ExtraBold'), fill=NAVY); yy += 50
