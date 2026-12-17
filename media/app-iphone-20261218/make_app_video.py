@@ -1,4 +1,4 @@
-# "Gear World is now on iPhone" reel, UK, 1080x1920, 30 fps, 12 s, no AI, no voice (17/12/2026, chat 2).
+# "The Gear World app is on iPhone & Android" reel, UK, 1080x1920, 30 fps, 12 s, no AI, no voice (17/12/2026, chat 2).
 # Real App Store screenshots (gear-world-code, claude/app-via-1217, app/brand/store/ios-screenshots/*-en-*), brand track 26/11.
 # usage: python3 make_app_video.py out.mp4 [stills]
 import subprocess, sys
@@ -53,7 +53,7 @@ def hook(t):
     if p > 0:
         paste_icon(im, W / 2, 980, int(330 * (0.6 + 0.4 * p)))
         d = ImageDraw.Draw(im)
-        text_c(d, 1230, 'Gear World is now', 84, GOLD); text_c(d, 1335, 'on iPhone', 84, GOLD)
+        text_c(d, 1230, 'The Gear World app', 84, GOLD); text_c(d, 1335, 'is on iPhone & Android', 76, GOLD)
     return im
 
 def shot_frame(i, t):
@@ -69,11 +69,11 @@ def end(t):
     im = BG.copy(); a = ease(t / 0.4); d = ImageDraw.Draw(im)
     paste_icon(im, W / 2, 470, int(300 * (0.85 + 0.15 * a)))
     d = ImageDraw.Draw(im)
-    text_c(d, 700, 'Free on the App Store', 82, GOLD)
-    text_c(d, 805, 'and on Google Play', 64, WHITE, 'Bold')
+    text_c(d, 700, 'Free on iPhone & Android', 78, GOLD)
+    text_c(d, 805, 'App Store · Google Play', 64, WHITE, 'Bold')
     text_c(d, 960, 'Search “Gear World”', 70, WHITE)
     text_c(d, 1110, "Don't have the app yet?", 52, MUTED, 'Bold')
-    text_c(d, 1180, "You'll find it on the App Store.", 52, MUTED, 'Bold')
+    text_c(d, 1180, "You'll find it on the App Store and Google Play.", 44, MUTED, 'Bold')
     lg = logo.resize((150, 150), Image.LANCZOS); im.paste(lg, (W // 2 - 75, 1420), lg)
     d = ImageDraw.Draw(im); text_c(d, 1590, 'gearworldhub.com', 54, WHITE, 'Bold')
     text_c(d, 1665, 'We compare retailers. We don’t sell products.', 34, MUTED, 'Medium')
